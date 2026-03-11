@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Peter | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100vh;
+  color:white;
+  background:radial-gradient(circle at 60% 20%, #6b2cff, transparent 40%),
+             radial-gradient(circle at 20% 60%, #3b0d91, transparent 40%),
+             #050505;
+  overflow-x:hidden;
+  animation:fadePage 1.2s ease;
+}
+@keyframes fadePage{from{opacity:0;}to{opacity:1;}}
+nav{
+  width:100%; padding:25px 8%;
+  display:flex; justify-content:space-between; align-items:center;
+  opacity:0; transform:translateY(-40px);
+  animation:navReveal 1s forwards; animation-delay:.3s;
+}
+@keyframes navReveal{to{opacity:1; transform:translateY(0);}}
+.logo{font-size:22px; font-weight:600; letter-spacing:2px;}
+.menu{
+  background:rgba(255,255,255,0.05);
+  padding:10px 25px; border-radius:40px; backdrop-filter:blur(10px);
+}
+.menu ul{display:flex; gap:30px; list-style:none;}
+.menu li a{text-decoration:none; color:#ddd; font-size:14px;}
+.menu li a:hover{color:white;}
+.hero{
+  min-height:85vh;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 8%;
+}
+.hero-text{
+  max-width:650px;
+  opacity:0; transform:translateX(-60px);
+  animation:textReveal 1.2s forwards; animation-delay:.8s;
+}
+@keyframes textReveal{to{opacity:1; transform:translateX(0);}}
+.hero-text h3{font-weight:400; color:#cfcfcf; margin-bottom:10px;}
+.hero-text h1{font-size:80px; font-weight:700; line-height:1.05; letter-spacing:2px; margin-bottom:20px;}
+.role{font-size:28px; color:#e4e4e4; margin-bottom:15px;}
+.hero-text p{color:#a5a5a5; max-width:500px; line-height:1.6;}
+.id-wrapper{
+  perspective:1200px; position:relative; opacity:0; transform:translateX(60px);
+  animation:cardReveal 1.2s forwards; animation-delay:1.2s;
+}
+@keyframes cardReveal{to{opacity:1; transform:translateX(0);}}
+.lanyard{position:absolute; top:-120px; left:50%; transform:translateX(-50%); height:120px; width:9px; background:black;}
+.id-card{width:300px; height:420px; position:relative; transform-style:preserve-3d; transition:transform .3s ease;}
+.id-face{position:absolute; width:100%; height:100%; border-radius:20px; overflow:hidden; backface-visibility:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.7);}
+.id-front{background:rgba(255,255,255,0.05); backdrop-filter:blur(12px);}
+.id-front img{width:100%; height:100%; object-fit:cover;}
+.card-info{position:absolute; bottom:0; left:0; right:0; padding:20px; background:linear-gradient(transparent, rgba(0,0,0,0.85));}
+.id-back{background:#111; color:white; transform:rotateY(180deg); display:flex; align-items:center; justify-content:center; font-size:20px; letter-spacing:3px;}
+.about{min-height:70vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:80px 10%;}
+.about h2{font-size:48px; letter-spacing:4px; margin-bottom:10px;}
+.about-line{width:80px; height:3px; background:white; margin-bottom:40px;}
+.about-text{max-width:900px; font-size:20px; line-height:1.8; color:#d0d0d0;}
+.skills{margin-top:60px; width:100%; max-width:600px;}
+.skills h3{margin-bottom:30px; letter-spacing:3px;}
+.skill{margin-bottom:25px; text-align:left; display:flex; align-items:center; gap:10px;}
+.skill img{width:25px; height:25px;}
+.skill span{display:block; margin-bottom:6px; font-weight:500;}
+.skill-bar{flex:1; height:12px; background:rgba(255,255,255,0.1); border-radius:20px; overflow:hidden;}
+.skill-fill{height:100%; width:0; background:linear-gradient(90deg,#6b2cff,#9a6bff); display:flex; align-items:center; justify-content:flex-end; padding-right:10px; font-size:12px; font-weight:600; transition:width 2s ease;}
+.projects{padding:100px 8%; text-align:center;}
+.projects h2{font-size:48px; letter-spacing:4px;}
+.projects-line{width:80px; height:3px; background:white; margin:15px auto 60px;}
+.contact{padding:100px 8%; text-align:center;}
+.contact h2{font-size:48px; letter-spacing:4px;}
+.contact-line{width:80px; height:3px; background:white; margin:15px auto 60px;}
+.contact-container{display:grid; grid-template-columns:repeat(4,1fr); gap:30px; max-width:900px; margin:auto;}
+.contact-card{background:rgba(255,255,255,0.05); padding:30px; border-radius:15px; backdrop-filter:blur(10px); transition:.3s;}
+.contact-card img{width:35px; margin-bottom:15px;}
+.contact-card p{font-size:14px; color:#ddd;}
+.contact-card:hover{transform:translateY(-5px); background:rgba(255,255,255,0.1);}
+.reveal{opacity:0; transform:translateY(40px); transition:1s;}
+.reveal.active{opacity:1; transform:translateY(0);}
+
+/* Folder Styles */
+.folders{display:flex; justify-content:center; gap:80px; margin-top:50px;}
+.folder{cursor:pointer; text-align:center; transition:.3s;}
+.folder img{width:120px; height:120px;}
+.folder p{margin-top:10px; font-size:18px; color:#ddd;}
+.folder:hover{transform:scale(1.05);}
+
+/* Folder Overlay */
+.project-folder{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:#050505; padding:80px; display:none; z-index:999; overflow:auto; text-align:center;
+}
+.project-folder h2{margin-bottom:40px;}
+.project-folder .gallery{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:40px;
+}
+.project-folder img, .project-folder video{
+  width:100%; border-radius:15px; cursor:pointer;
+}
+.closeFolder{
+  position:absolute; top:30px; right:40px; font-size:40px; cursor:pointer;
+}
+
+/* Fullscreen */
+#fullscreen{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:black; display:flex; align-items:center; justify-content:center;
+  z-index:1000;
+}
+#fullscreen img, #fullscreen video{
+  max-width:90%; max-height:90%;
+}
+.closeFullscreen{
+  position:absolute; top:30px; right:40px; font-size:40px; color:white; cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<nav>
+<div class="logo">JP</div>
+<div class="menu">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<h3>Hello, I'm</h3>
+<h1>JOHN PETER</h1>
+<div class="role" id="role"></div>
+<p>I am a graphic and motion designer who creates visual content, branding designs, and motion graphics. I focus on modern visuals that communicate ideas clearly and creatively.</p>
+</div>
+<div class="id-wrapper">
+<div class="lanyard"></div>
+<div class="id-card" id="idCard">
+<div class="id-face id-front">
+<img src="jzpt.jpg.jpg">
+<div class="card-info"><h3>John Peter</h3><p>Graphic & Motion Designer</p></div>
+</div>
+<div class="id-face id-back">JOHN PETER</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<h2 class="reveal">ABOUT ME</h2>
+<div class="about-line reveal"></div>
+<p class="about-text reveal">"I am a student and a passionate graphic and motion designer who loves bringing ideas to life through creativity. I also enjoy video editing and have been freelancing from 2024 to 2026, delivering projects that combine design, motion, and storytelling. I constantly explore new tools and techniques to enhance my skills and create visually compelling content. My goal is to turn concepts into dynamic visuals that engage, inspire, and communicate messages effectively."</p>
+<div class="skills reveal">
+<h3>TOOLS I USE</h3>
+<div class="skill"><img src="photoshop-3d-icon-free-png.png" alt="Photoshop"><span>Photoshop</span><div class="skill-bar"><div class="skill-fill" data-skill="80">0%</div></div></div>
+<div class="skill"><img src="canva-transparent-icon-free-png.webp" alt="Canva"><span>Canva</span><div class="skill-bar"><div class="skill-fill" data-skill="100">0%</div></div></div>
+<div class="skill"><img src="adobe-after-effects-icon-free-png.png" alt="After Effects"><span>After Effects</span><div class="skill-bar"><div class="skill-fill" data-skill="80">0%</div></div></div>
+<div class="skill"><img src="capcut-transparent-icon-free-png.png" alt="CapCut"><span>CapCut</span><div class="skill-bar"><div class="skill-fill" data-skill="95">0%</div></div></div>
+</div>
+</section>
+
+<!-- My Projects Folder Style -->
+<section class="projects" id="projects">
+<h2 class="reveal">MY PROJECTS</h2>
+<div class="projects-line reveal"></div>
+
+<div class="folders reveal">
+  <div class="folder" onclick="openFolder('graphicFolder')">
+    <img src="Folder icon.png" alt="Graphic Folder Icon">
+    <p>Graphic Design</p>
+  </div>
+  <div class="folder" onclick="openFolder('BannerFolder')">
+    <img src="Folder icon.png" alt="Graphic Banner Icon">
+    <p>Graphic Banner</p>
+  </div>
+   <div class="folder" onclick="openFolder('E-sportFolder')">
+    <img src="Folder icon.png" alt="E-sports DesignIcon">
+    <p>E-sport Graphic</p>
+  </div>
+   <div class="folder" onclick="openFolder('motionFolder')">
+    <img src="Folder icon.png" alt="Motion Folder Icon">
+    <p>Motion Design</p>
+  </div>
+</div>
+</section>
+
+<!-- Graphic Folder Overlay -->
+<div class="project-folder" id="graphicFolder">
+  <span class="closeFolder" onclick="closeFolder()">✕</span>
+  <h2>Graphic Design</h2>
+  <div class="gallery">
+    <img src="2.png" onclick="openFullscreen(this.src)">
+    <img src="3.png" onclick="openFullscreen(this.src)">
+    <img src="4.png" onclick="openFullscreen(this.src)">
+    <img src="5.png" onclick="openFullscreen(this.src)">
+    <img src="6.png" onclick="openFullscreen(this.src)">
+    <img src="7.png" onclick="openFullscreen(this.src)">
+    <img src="8.png" onclick="openFullscreen(this.src)">
+    <img src="9.png" onclick="openFullscreen(this.src)">
+    <img src="10.png" onclick="openFullscreen(this.src)">
+    <img src="11.png" onclick="openFullscreen(this.src)">
+    <img src="12.png" onclick="openFullscreen(this.src)">
+    <img src="13.png" onclick="openFullscreen(this.src)">
+    <img src="14.png" onclick="openFullscreen(this.src)">
+    <img src="19.png" onclick="openFullscreen(this.src)">
+    <img src="20.png" onclick="openFullscreen(this.src)">
+    <img src="21.png" onclick="openFullscreen(this.src)">
+    <img src="22.png" onclick="openFullscreen(this.src)">
+    <img src="F1.jpg" onclick="openFullscreen(this.src)">
+    <img src="F2.jpg" onclick="openFullscreen(this.src)">
+    <img src="F3.jpg" onclick="openFullscreen(this.src)">
+    <img src="BAL1.jpg" onclick="openFullscreen(this.src)">
+    <img src="BAL2.jpg" onclick="openFullscreen(this.src)">
+    <img src="BAL3.jpg" onclick="openFullscreen(this.src)">
+    <img src="BAL4.jpg" onclick="openFullscreen(this.src)">
+
+  </div>
+</div>
+
+<!-- E-sport Folder Overlay -->
+<div class="project-folder" id="E-sportFolder">
+  <span class="closeFolder" onclick="closeFolder()">✕</span>
+  <h2>E-sport Graphic</h2>
+  <div class="gallery">
+    <img src="1.png" onclick="openFullscreen(this.src)">
+    <img src="BANNER.png" onclick="openFullscreen(this.src)">
+    <img src="BANNER (2).png" onclick="openFullscreen(this.src)">
+    <img src="POSTER.png" onclick="openFullscreen(this.src)">
+    <img src="POSTER 1.png" onclick="openFullscreen(this.src)">
+    <img src="ML 3.jpg" onclick="openFullscreen(this.src)">
+    <img src="ML4.jpg" onclick="openFullscreen(this.src)">
+    <img src="ML 8.jpg" onclick="openFullscreen(this.src)">
+    <img src="ML 9.jpg" onclick="openFullscreen(this.src)">
+ </div>
+</div>
+
+<!-- Banner Folder Overlay -->
+<div class="project-folder" id="BannerFolder">
+  <span class="closeFolder" onclick="closeFolder()">✕</span>
+  <h2>Graphic Banner</h2>
+  <div class="gallery">
+    <img src="CREW STEVENOT SPEAR 1.png" onclick="openFullscreen(this.src)">
+    <img src="Investiture Ceremony (1).png" onclick="openFullscreen(this.src)">
+    <img src="Investiture Ceremony.png" onclick="openFullscreen(this.src)">
+    <img src="PERSONAL .png" onclick="openFullscreen(this.src)">
+    <img src="18 DAY.jpg" onclick="openFullscreen(this.src)">
+    <img src="DAY.jpg" onclick="openFullscreen(this.src)">
+    <img src="BRIGADA.jpg" onclick="openFullscreen(this.src)">
+    <img src="INTRAMS.jpg" onclick="openFullscreen(this.src)">
+    <img src="WOMENS POSTER.jpg" onclick="openFullscreen(this.src)">
+  </div>
+</div>
+
+<!-- Motion Folder Overlay -->
+<div class="project-folder" id="motionFolder">
+  <span class="closeFolder" onclick="closeFolder()">✕</span>
+  <h2>Motion Design</h2>
+  <div class="gallery">
+    <video src="School logo.mp4" onclick="openFullscreen(this.src,'video')" muted></video>
+    <video src="LIGHTHOUSE 3D LOGO.mp4" onclick="openFullscreen(this.src,'video')" muted></video>
+    <video src="LIGHTHOUSE 3D LOGO 2.mp4" onclick="openFullscreen(this.src,'video')" muted></video>
+    <video src="nike line logo.mp4" onclick="openFullscreen(this.src,'video')" muted></video>
+  </div>
+</div>
+
+<!-- Fullscreen Modal -->
+<div id="fullscreen" style="display:none;">
+  <span class="closeFullscreen" onclick="closeFullscreen()">✕</span>
+  <img id="fullImg" style="display:none;">
+  <video id="fullVid" controls style="display:none;"></video>
+</div>
+
+<section class="contact" id="contact">
+<h2 class="reveal">CONTACT</h2>
+<div class="contact-line reveal"></div>
+<div class="contact-container reveal">
+<div class="contact-card"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email Icon"><p>johnpeteryebra@email.com</p></div>
+<div class="contact-card"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Phone Icon"><p>09938209651</p></div>
+<div class="contact-card"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram Icon"><p>@iz_johnqp3tzr</p></div>
+<div class="contact-card"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111342.png" alt="Messenger Icon"><p>John Peter</p></div>
+</div>
+</section>
+
+<script>
+/* TYPEWRITER */
+const roles=["Graphic Designer","Motion Designer"];
+let i=0,j=0,current="",deleting=false;
+function type(){let word=roles[i]; if(!deleting){current=word.substring(0,j++);}else{current=word.substring(0,j--);}
+document.getElementById("role").textContent=current;
+if(!deleting && j===word.length+1){deleting=true; setTimeout(type,1000); return;}
+if(deleting && j===0){deleting=false; i=(i+1)%roles.length;}
+setTimeout(type,deleting?50:100);}
+type();
+
+/* SCROLL REVEAL */
+const reveals=document.querySelectorAll(".reveal");
+function revealOnScroll(){const windowHeight=window.innerHeight; reveals.forEach(el=>{const elementTop=el.getBoundingClientRect().top;
+if(elementTop<windowHeight-80){el.classList.add("active");}});}
+window.addEventListener("scroll",revealOnScroll); revealOnScroll();
+
+/* 3D ID CARD */
+const card=document.getElementById("idCard");
+document.addEventListener("mousemove",(e)=>{
+let x=(window.innerWidth/2-e.pageX)/25;
+let y=(window.innerHeight/2-e.pageY)/25;
+card.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+let flipped=false;
+card.addEventListener("click",()=>{
+if(!flipped){card.style.transform+=" rotateY(180deg)"; flipped=true;}else{card.style.transform="rotateY(0deg)"; flipped=false;}
+});
+
+/* SKILL BAR ANIMATION */
+const skillBars=document.querySelectorAll(".skill-fill");
+let skillsAnimated=false;
+function animateSkills(){skillBars.forEach(bar=>{let value=bar.getAttribute("data-skill"); let count=0;
+let counter=setInterval(()=>{if(count>=value){clearInterval(counter);}else{count++; bar.style.width=count+"%"; bar.textContent=count+"%";}},20);});}
+window.addEventListener("scroll",()=>{const skillsSection=document.querySelector(".skills"); const position=skillsSection.getBoundingClientRect().top;
+if(position<window.innerHeight && !skillsAnimated){animateSkills(); skillsAnimated=true;}});
+
+/* Folder Scripts */
+function openFolder(id){document.getElementById(id).style.display="block";}
+function closeFolder(){document.querySelectorAll(".project-folder").forEach(f=>f.style.display="none"); closeFullscreen();}
+
+/* Fullscreen */
+function openFullscreen(src, type='image'){
+  const img=document.getElementById("fullImg");
+  const vid=document.getElementById("fullVid");
+  if(type==='image'){img.src=src; img.style.display="block"; vid.pause(); vid.style.display="none"; vid.src="";}
+  else{vid.src=src; vid.style.display="block"; vid.play(); img.style.display="none"; img.src="";}
+  document.getElementById("fullscreen").style.display="flex";
+}
+function closeFullscreen(){
+  const img=document.getElementById("fullImg");
+  const vid=document.getElementById("fullVid");
+  document.getElementById("fullscreen").style.display="none";
+  vid.pause(); vid.src=""; vid.style.display="none"; img.src=""; img.style.display="none";
+}
+</script>
+
+</body>
+</html>
